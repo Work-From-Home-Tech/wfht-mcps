@@ -1,0 +1,31 @@
+{
+  "name": "markdown-to-pdf-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for converting markdown to PDF",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "markdown",
+    "pdf",
+    "converter"
+  ],
+  "author": "OpenCode Assistant",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "@types/pdfkit": "^0.17.5",
+    "md-to-pdf": "^5.2.5",
+    "pdfkit": "^0.18.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}
