@@ -26,8 +26,15 @@ server.registerTool(
       // Set default output path if not provided
       const finalOutputPath = outputPath || path.join(process.cwd(), `markdown-${Date.now()}.pdf`);
       
-      // Generate PDF from markdown
-      const result = await mdToPdf({ content: markdownContent });
+      // Generate PDF from markdown with --no-sandbox for Docker/root environments
+      const result = await mdToPdf(
+        { content: markdownContent },
+        {
+          launch_options: {
+            args: ['--no-sandbox', '--disable-setuid-sandbox']
+          }
+        }
+      );
       
       // Write PDF to file
       await fs.promises.writeFile(finalOutputPath, result.content);
